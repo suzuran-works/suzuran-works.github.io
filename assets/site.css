@@ -1,0 +1,248 @@
+:root {
+  color-scheme: light;
+  --paper: #f8f8f1;
+  --white: #fffefa;
+  --ink: #20382c;
+  --muted: #4d6054;
+  --rule: #d8e0d4;
+  --accent: #315e46;
+  --shell: 72rem;
+  font-family: "Hiragino Sans", "Yu Gothic Medium", "Yu Gothic", Meiryo, sans-serif;
+  line-height: 1.75;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, p, figure { margin: 0; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--accent); text-underline-offset: 0.22em; }
+a:hover { color: var(--ink); }
+:focus-visible { outline: 3px solid #906228; outline-offset: 4px; }
+
+.shell {
+  width: min(calc(100% - 3rem), var(--shell));
+  margin-inline: auto;
+}
+
+.site-header { border-bottom: 1px solid var(--rule); }
+.header-inner, .site-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+.header-inner {
+  justify-content: space-between;
+  min-height: 4.6rem;
+}
+.wordmark {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1rem, 2.4vw, 1.35rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--ink);
+  text-decoration: none;
+}
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.site-nav a:hover, .wordmark:hover { text-decoration: underline; }
+
+.hero {
+  display: grid;
+  grid-template-columns: 0.97fr 1fr;
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  padding-block: clamp(2.75rem, 6vw, 5.5rem) clamp(2.75rem, 5vw, 4.5rem);
+}
+.hero h1 {
+  font-family: "Hiragino Mincho ProN", "Yu Mincho", YuMincho, serif;
+  font-weight: 700;
+  font-size: clamp(2rem, 4.4vw, 4rem);
+  line-height: 1.33;
+  letter-spacing: 0.01em;
+}
+.hero-copy p {
+  margin-top: 1.4rem;
+  font-size: clamp(0.93rem, 1.4vw, 1.07rem);
+  line-height: 1.95;
+  color: var(--muted);
+}
+.primary-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.55rem;
+  margin-top: 1.65rem;
+  padding: 0.59rem 1.15rem;
+  min-height: 2.9rem;
+  border-radius: 0.5rem;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.primary-link:hover { background: var(--ink); color: #fff; }
+.hero-figure img {
+  width: 100%;
+  border-radius: 1.6rem;
+  background: #d6f8f6;
+}
+.hero-figure figcaption {
+  margin-top: 0.45rem;
+  color: var(--muted);
+  font-size: 0.74rem;
+  text-align: right;
+}
+
+.game-section {
+  border-top: 1px solid var(--rule);
+  padding-block: 2.1rem clamp(3.2rem, 6vw, 5.4rem);
+  scroll-margin-top: 0.8rem;
+}
+.game-section h2, .contact-section h2 {
+  font-size: clamp(1.45rem, 2.5vw, 2rem);
+  line-height: 1.35;
+}
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2.3vw, 1.65rem);
+  margin-top: 1.35rem;
+}
+.game-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 1.22rem;
+  background: var(--white);
+}
+.game-cat { --card-art: #e5ead6; }
+.game-buncho { --card-art: #f7e6e3; }
+.game-penguin { --card-art: #e1edee; }
+.game-art {
+  display: grid;
+  place-items: center;
+  min-height: clamp(9.75rem, 16vw, 12.75rem);
+  background:
+    radial-gradient(circle at center, #ffffff75 0 35%, transparent 35.4%),
+    var(--card-art);
+}
+.game-art img {
+  width: clamp(5.25rem, 9vw, 7.15rem);
+  border-radius: 24%;
+  box-shadow: 0 0.6rem 1.3rem #23362b20;
+}
+.game-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(1rem, 2.3vw, 1.55rem);
+}
+.game-copy h3 {
+  font-size: clamp(1.13rem, 2vw, 1.45rem);
+  line-height: 1.4;
+}
+.game-copy p {
+  flex: 1;
+  margin-block: 0.65rem 1.15rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.store-links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.store-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding-inline: clamp(0.58rem, 1.1vw, 0.82rem);
+  border: 1px solid #cbd8cc;
+  border-radius: 0.45rem;
+  color: var(--ink);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.store-links a::after {
+  content: "↗" / "";
+  color: var(--accent);
+}
+.store-links a:hover { background: #eaf0e6; }
+.policy-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: 0.38rem;
+  font-size: 0.79rem;
+}
+
+.contact-section { background: #e9eee0; }
+.contact-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.9rem 2rem;
+  padding-block: 2.25rem;
+}
+.contact-inner p { margin-top: 0.6rem; color: var(--muted); }
+.contact-inner a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  overflow-wrap: anywhere;
+  font-weight: 700;
+}
+.site-footer { border-top: 1px solid var(--rule); }
+.footer-inner { padding-block: 1.4rem; color: var(--muted); }
+.footer-inner small { font-size: 0.75rem; letter-spacing: 0.06em; }
+
+.policy-main {
+  width: min(calc(100% - 3rem), 48rem);
+  margin-inline: auto;
+  padding-block: clamp(2.3rem, 6vw, 4.15rem) 4.25rem;
+}
+.policy-header {
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+.policy-header p { margin-bottom: 0.55rem; color: var(--muted); font-weight: 700; }
+.policy-header h1 {
+  font-size: clamp(1.65rem, 4.9vw, 2.9rem);
+  line-height: 1.35;
+}
+.policy-body {
+  margin-top: 1.55rem;
+  line-height: 1.95;
+  overflow-wrap: anywhere;
+}
+.policy-body h2 { margin-top: 1.85rem; font-size: 1.17rem; line-height: 1.55; }
+.policy-body h3 { margin-top: 1.25rem; font-size: 1rem; }
+.policy-body p { margin-top: 0.8rem; }
+
+@media (max-width: 54rem) {
+  .game-grid { grid-template-columns: 1fr; }
+  .game-card { display: grid; grid-template-columns: minmax(8rem, 0.38fr) 1fr; }
+  .game-art img { width: clamp(5.25rem, 14vw, 7.15rem); }
+}
+
+@media (max-width: 42rem) {
+  .shell, .policy-main { width: calc(100% - 2rem); }
+  .header-inner { min-height: 3.8rem; }
+  .header-inner, .site-nav { gap: 0.75rem; }
+  .site-nav a { font-size: 0.77rem; }
+  .hero { grid-template-columns: 1fr; gap: 1.75rem; }
+  .hero h1 { font-size: clamp(1.85rem, 8.5vw, 3.35rem); }
+  .hero-figure img { border-radius: 1.12rem; }
+  .game-card { display: flex; }
+  .game-art img { width: 6rem; }
+  .game-copy { padding-inline: 1.15rem; }
+  .contact-inner { align-items: flex-start; flex-direction: column; }
+}
